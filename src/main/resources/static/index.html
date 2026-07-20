@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiSales | Premium Digital Assets storefront</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Logo Gradient Defs -->
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+        <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#06b6d4" />
+            <stop offset="100%" stop-color="#8b5cf6" />
+        </linearGradient>
+    </svg>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                DIGISALES
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('store-tab')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    Storefront
+                </button>
+                <button class="tab-btn" onclick="switchTab('validate-tab')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Downloads
+                </button>
+                <button class="tab-btn" onclick="switchTab('admin-tab')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+                    Dashboard
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+
+        <!-- TAB 1: Storefront Catalog -->
+        <section id="store-tab" class="page-section active">
+            <h1 class="section-title">Premium Digital Assets</h1>
+            <p class="section-desc">Acquire high-quality development templates, books, and courses instantly with secure checkout & automated license delivery.</p>
+            
+            <div class="products-grid" id="productsCatalog">
+                <!-- Products loaded dynamically here -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-secondary);">
+                    <svg class="spinner" viewBox="0 0 50 50" style="margin: 0 auto 1rem;"><circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle></svg>
+                    Fetching catalog products...
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: License Key Validator & File Download -->
+        <section id="validate-tab" class="page-section">
+            <h1 class="section-title">License Keys & Downloads</h1>
+            <p class="section-desc">Validate your purchase, inspect key active status, and access secure download links for your digital products.</p>
+            
+            <div class="split-layout">
+                <!-- Left: Validator Card -->
+                <div class="validator-card">
+                    <h2 class="modal-title" style="margin-bottom: 0.5rem;">Verify Key</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.95rem;">Enter your purchase key to verify and activate secure downloads.</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="licenseKeyInput">License Key</label>
+                        <input type="text" class="form-control" id="licenseKeyInput" placeholder="LIC-XXXX-XXXX-XXXX" style="font-family: monospace;">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="verifyLicenseKey()" style="width: 100%;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        Verify License Key
+                    </button>
+                    
+                    <!-- Result indicator -->
+                    <div class="validation-indicator" id="validationAlert">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Right: Asset Access Panel -->
+                <div class="details-panel" id="downloadArea">
+                    <div class="placeholder-state" id="downloadPlaceholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <h3>Download Portal Locked</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Validate a license key on the left to unlock product files.</p>
+                    </div>
+
+                    <div class="active-download-state" id="downloadDetails">
+                        <h2 class="modal-title" style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                            Secure Access Granted
+                        </h2>
+
+                        <div class="info-grid">
+                            <div>
+                                <div class="info-label">Product Name</div>
+                                <div class="info-val" id="assetProductName">-</div>
+                            </div>
+                            <div>
+                                <div class="info-label">Registered Email</div>
+                                <div class="info-val" id="assetCustomerEmail">-</div>
+                            </div>
+                            <div>
+                                <div class="info-label">License Key</div>
+                                <div class="info-val" id="assetLicenseKey" style="font-family: monospace;">-</div>
+                            </div>
+                            <div>
+                                <div class="info-label">Expiration Date</div>
+                                <div class="info-val" id="assetExpiry">-</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="initiateSecureDownload()" style="width: 100%; margin-top: 1rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Download Product Files
+                        </button>
+
+                        <div class="progress-container" id="downloadProgressWrap">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary);">
+                                <span>Decrypting asset bundle...</span>
+                                <span id="progressText">0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="downloadProgressBar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Admin Analytics & Operations Panel -->
+        <section id="admin-tab" class="page-section">
+            <h1 class="section-title">Admin Dashboard</h1>
+            <p class="section-desc">Monitor portal metrics, review license logs, manually run cron updates, and register new digital items.</p>
+            
+            <!-- Dashboard Metrics -->
+            <div class="admin-metrics">
+                <div class="metric-card">
+                    <div class="metric-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Total Revenue</h4>
+                        <div class="metric-val" id="metricRevenue">$0.00</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Total Sales</h4>
+                        <div class="metric-val" id="metricSalesCount">0</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Active Keys</h4>
+                        <div class="metric-val" id="metricActiveKeys">0</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon rose">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Expired Keys</h4>
+                        <div class="metric-val" id="metricExpiredKeys">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operations Split -->
+            <div class="admin-controls-grid">
+                <!-- Left: License Registry Logs -->
+                <div class="admin-block">
+                    <div class="block-header">
+                        <div class="block-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            Key registry logs
+                        </div>
+                        <button class="btn" onclick="triggerManualCronCheck()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-color: var(--primary); color: var(--primary);">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                            Trigger Expiry Cron
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>License Key</th>
+                                    <th>Product</th>
+                                    <th>Purchaser</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminKeysTable">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: var(--text-secondary); padding: 2rem;">No logs generated yet. Perform a checkout first.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right: Product Creator -->
+                <div class="admin-block">
+                    <h3 class="block-title" style="margin-bottom: 1.5rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Add Product
+                    </h3>
+                    
+                    <form id="newProductForm" onsubmit="createNewProduct(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="prodName">Product Name</label>
+                            <input type="text" class="form-control" id="prodName" placeholder="e.g. Kotlin Android Course Bundle" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="prodPrice">Price (USD)</label>
+                            <input type="number" step="0.01" class="form-control" id="prodPrice" placeholder="e.g. 49.99" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Register Product
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeCheckoutModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            
+            <h2 class="modal-title">Checkout Portal</h2>
+            <div style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 2rem;">
+                <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Product selected</div>
+                <div style="font-weight: 700; font-size: 1.15rem; margin-top: 0.25rem;" id="checkoutProductTitle">-</div>
+                <div style="color: var(--secondary); font-weight: 700; font-size: 1.25rem; margin-top: 0.25rem;" id="checkoutProductPrice">$0.00</div>
+            </div>
+
+            <!-- STEP 1: Email Address Entry -->
+            <div class="checkout-step active" id="step-email">
+                <div class="form-group">
+                    <label class="form-label" for="custEmail">Delivery Email</label>
+                    <input type="email" class="form-control" id="custEmail" placeholder="developer@example.com" required>
+                    <p style="color: var(--text-secondary); font-size: 0.75rem; margin-top: 0.5rem;">Your generated digital license key will be simulated and sent to this email address.</p>
+                </div>
+                <button class="btn btn-primary" onclick="proceedToPaymentStep()" style="width: 100%; margin-top: 1rem;">
+                    Continue to Payment
+                </button>
+            </div>
+
+            <!-- STEP 2: Credit Card simulated Form -->
+            <div class="checkout-step" id="step-payment">
+                <div class="form-group">
+                    <label class="form-label">Stripe Elements Payment</label>
+                    
+                    <!-- Simulated Credit card fields -->
+                    <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); padding: 1rem; border-radius: 12px; margin-bottom: 1rem;">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label class="form-label" style="font-size: 0.75rem;">Card Number</label>
+                            <div style="position: relative;">
+                                <input type="text" class="form-control" id="ccNumber" value="4242 4242 4242 4242" placeholder="4242 4242 4242 4242" style="padding-left: 2.75rem; letter-spacing: 1px; font-family: monospace;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-form-grid">
+                            <div>
+                                <label class="form-label" style="font-size: 0.75rem;">Expiration Date</label>
+                                <input type="text" class="form-control" id="ccExpiry" value="12/28" placeholder="MM/YY" style="font-family: monospace;">
+                            </div>
+                            <div>
+                                <label class="form-label" style="font-size: 0.75rem;">CVC</label>
+                                <input type="text" class="form-control" id="ccCvc" value="123" placeholder="123" style="font-family: monospace;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <button class="btn btn-primary" id="btnProcessPayment" onclick="completePaymentCheckout()" style="width: 100%;">
+                    Authorize & Complete Checkout
+                </button>
+            </div>
+
+            <!-- STEP 3: Checkout Success -->
+            <div class="checkout-step" id="step-success">
+                <div class="result-card">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 0.75rem;">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <h3>Order confirmed!</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">Your license key has been generated successfully.</p>
+                    
+                    <div class="key-display-box">
+                        <span class="key-string" id="generatedKeyDisplay">LIC-XXXX-XXXX-XXXX</span>
+                        <button class="btn-copy" onclick="copyGeneratedKey()" title="Copy to clipboard">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        </button>
+                    </div>
+
+                    <button class="btn" onclick="goToDownloadsTab()" style="width: 100%; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); color: var(--success);">
+                        Go to Downloads Portal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Popup -->
+    <div class="toast" id="toastBox">
+        <span id="toastIcon"></span>
+        <span id="toastMessage">Success Message</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 DigiSales Storefront Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>

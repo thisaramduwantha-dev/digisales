@@ -1,0 +1,30 @@
+### 1. Create Stripe Payment Intent (Product 1 මිලදී ගැනීමට)
+POST http://localhost:8080/api/v1/orders/create-payment-intent
+Content-Type: application/json
+
+{
+  "productId": 1
+}
+
+###
+
+### 2. Confirm Order & Generate License Key
+# (සටහන: paymentIntentId එකට Stripe එකෙන් ලැබෙන "pi_..." කේතය දාන්න)
+POST http://localhost:8080/api/v1/orders/confirm-order
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "email": "developer@example.com",
+  "paymentIntentId": "pi_1234567890"
+}
+
+###
+
+### 3. Secure File Download URL (වැඩ කරන Key එකක් අගට දාන්න)
+GET http://localhost:8080/api/v1/orders/download?key=LIC-YOUR-KEY-HERE
+
+###
+
+### 4. Get Admin Dashboard Analytics (මුළු විකුණුම් වාර්තාව බැලීමට)
+GET http://localhost:8080/api/v1/orders/admin/analytics
